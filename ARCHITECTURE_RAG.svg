@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1320" viewBox="0 0 1800 1320" role="img" aria-labelledby="title description">
+  <title id="title">Architecture du projet Assistant RAG</title>
+  <desc id="description">Diagramme de l’indexation des documents, de la recherche des passages et de la génération d’une réponse avec sources.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#52738c"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#24845a"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#b84a4a"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #203548; }
+      .title { font-size: 42px; font-weight: 700; fill: #123b59; }
+      .subtitle { font-size: 21px; fill: #587084; }
+      .panel-title { font-size: 25px; font-weight: 700; fill: #174e70; }
+      .node-title { font-size: 20px; font-weight: 700; }
+      .node-body { font-size: 16px; fill: #41586c; }
+      .small { font-size: 15px; fill: #526a7c; }
+      .tag { font-size: 15px; font-weight: 700; fill: #fff; }
+      .node { stroke-width: 2; rx: 18; }
+      .flow { fill: none; stroke: #52738c; stroke-width: 4; marker-end: url(#arrow); }
+      .flow-green { fill: none; stroke: #24845a; stroke-width: 4; marker-end: url(#arrow-green); }
+      .flow-red { fill: none; stroke: #b84a4a; stroke-width: 4; marker-end: url(#arrow-red); }
+      .dashed { stroke-dasharray: 10 8; }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1320" fill="#f7fafc"/>
+  <text class="title" x="70" y="78">Architecture du projet RAG</text>
+  <text class="subtitle" x="72" y="116">Assistant pédagogique — de la question aux sources documentaires</text>
+
+  <rect x="45" y="150" width="1710" height="340" rx="24" fill="#eef5fa" stroke="#cfdee8" stroke-width="2"/>
+  <text class="panel-title" x="75" y="195">1 · Préparation du corpus et création de l’index</text>
+
+  <rect class="node" x="80" y="235" width="275" height="155" fill="#fff" stroke="#91afc3"/>
+  <rect x="80" y="235" width="9" height="155" rx="4" fill="#4a8ba9"/>
+  <text class="node-title" x="108" y="275">Documents</text>
+  <text class="node-body" x="108" y="307">data/*.txt</text>
+  <text class="node-body" x="108" y="335">Examens · inscription</text>
+  <text class="node-body" x="108" y="363">Étudiant · règlement</text>
+
+  <path class="flow" d="M355 312 H415"/>
+  <rect class="node" x="425" y="235" width="270" height="155" fill="#fff" stroke="#91afc3"/>
+  <text class="node-title" x="450" y="275">Chargement</text>
+  <text class="node-body" x="450" y="307">src/loader.py</text>
+  <text class="node-body" x="450" y="335">Nettoie et repère</text>
+  <text class="node-body" x="450" y="363">les articles/sections</text>
+
+  <path class="flow" d="M695 312 H755"/>
+  <rect class="node" x="765" y="235" width="270" height="155" fill="#fff" stroke="#91afc3"/>
+  <text class="node-title" x="790" y="275">Découpage</text>
+  <text class="node-body" x="790" y="307">src/chunker.py</text>
+  <text class="node-body" x="790" y="335">400 mots par passage</text>
+  <text class="node-body" x="790" y="363">chevauchement : 60</text>
+
+  <path class="flow" d="M1035 312 H1095"/>
+  <rect class="node" x="1105" y="235" width="270" height="155" fill="#fff" stroke="#91afc3"/>
+  <text class="node-title" x="1130" y="275">Embeddings</text>
+  <text class="node-body" x="1130" y="307">src/embedder.py</text>
+  <text class="node-body" x="1130" y="335">Sentence Transformers</text>
+  <text class="node-body" x="1130" y="363">vecteurs numériques</text>
+
+  <path class="flow" d="M1375 312 H1435"/>
+  <rect class="node" x="1445" y="235" width="270" height="155" fill="#e5f4ed" stroke="#75ad91"/>
+  <text class="node-title" x="1470" y="275">Index FAISS</text>
+  <text class="node-body" x="1470" y="307">src/retriever.py</text>
+  <text class="node-body" x="1470" y="335">IndexFlatIP en mémoire</text>
+  <text class="node-body" x="1470" y="363">vecteurs normalisés</text>
+
+  <rect x="80" y="415" width="650" height="48" rx="12" fill="#fff" stroke="#91afc3" stroke-width="2"/>
+  <text class="small" x="98" y="445">src/config.py : chunks 400/60 · TOP_K=3 · seuil=0,25 · modèles et chemins</text>
+
+  <rect x="45" y="525" width="1710" height="510" rx="24" fill="#fff" stroke="#cfdee8" stroke-width="2"/>
+  <text class="panel-title" x="75" y="570">2 · Traitement d’une question et génération de la réponse</text>
+
+  <rect class="node" x="75" y="625" width="205" height="150" fill="#eef5fa" stroke="#78a1ba"/>
+  <text class="node-title" x="100" y="668">Utilisateur</text>
+  <text class="node-body" x="100" y="704">pose une question</text>
+  <text class="node-body" x="100" y="735">en français</text>
+
+  <path class="flow" d="M280 700 H325"/>
+  <rect class="node" x="335" y="625" width="215" height="150" fill="#eef5fa" stroke="#78a1ba"/>
+  <text class="node-title" x="360" y="668">Interface CLI</text>
+  <text class="node-body" x="360" y="704">src/app.py</text>
+  <text class="node-body" x="360" y="735">lit et affiche</text>
+
+  <path class="flow" d="M550 700 H595"/>
+  <rect class="node" x="605" y="625" width="215" height="150" fill="#eef5fa" stroke="#78a1ba"/>
+  <text class="node-title" x="630" y="668">Orchestration</text>
+  <text class="node-body" x="630" y="704">src/rag.py</text>
+  <text class="node-body" x="630" y="735">answer(question)</text>
+
+  <path class="flow" d="M820 700 H865"/>
+  <rect class="node" x="875" y="625" width="245" height="150" fill="#eef5fa" stroke="#78a1ba"/>
+  <text class="node-title" x="900" y="668">Recherche top-k</text>
+  <text class="node-body" x="900" y="704">question vectorisée</text>
+  <text class="node-body" x="900" y="735">3 passages au maximum</text>
+
+  <path class="flow" d="M1120 700 H1165"/>
+  <rect class="node" x="1175" y="625" width="205" height="150" fill="#fff5e7" stroke="#d7a550"/>
+  <text class="node-title" x="1200" y="668">Seuil ?</text>
+  <text class="node-body" x="1200" y="704">score ≥ 0,25</text>
+  <text class="node-body" x="1200" y="735">src/rag.py</text>
+
+  <path class="flow-green" d="M1380 700 H1425"/>
+  <text class="small" x="1385" y="680">oui</text>
+  <rect class="node" x="1435" y="625" width="270" height="150" fill="#e5f4ed" stroke="#75ad91"/>
+  <text class="node-title" x="1460" y="668">Prompt RAG</text>
+  <text class="node-body" x="1460" y="704">src/generator.py</text>
+  <text class="node-body" x="1460" y="735">passages + citations</text>
+
+  <path class="flow" d="M1570 775 V820"/>
+  <rect class="node" x="1435" y="830" width="270" height="115" fill="#f0ebfa" stroke="#a393ca"/>
+  <text class="node-title" x="1460" y="871">API du modèle</text>
+  <text class="node-body" x="1460" y="906">OpenAI ou Gemini</text>
+
+  <path class="flow" d="M1435 888 H1348"/>
+  <rect class="node" x="1085" y="830" width="260" height="115" fill="#eef5fa" stroke="#78a1ba"/>
+  <text class="node-title" x="1110" y="871">Réponse + sources</text>
+  <text class="node-body" x="1110" y="906">retour à l’interface</text>
+
+  <path class="flow-red" d="M1278 775 V805 H925 V820"/>
+  <text class="small" x="1295" y="810">non</text>
+  <rect class="node" x="790" y="830" width="270" height="115" fill="#fff0f0" stroke="#cf8888"/>
+  <text class="node-title" x="815" y="871">Refus de répondre</text>
+  <text class="node-body" x="815" y="906">sans appel au LLM</text>
+  <path class="flow" d="M1060 888 H1090"/>
+  <path class="flow" d="M1085 945 V980 H443 V775"/>
+
+  <path class="flow dashed" d="M1580 390 V585 H998 V615"/>
+  <text class="small" x="1020" y="605">index de passages pour la recherche</text>
+
+  <rect x="45" y="1065" width="1710" height="205" rx="24" fill="#f1f3f8" stroke="#d4d9e5" stroke-width="2"/>
+  <text class="panel-title" x="75" y="1110">3 · Modules complémentaires</text>
+  <rect class="node" x="85" y="1140" width="440" height="90" fill="#fff" stroke="#a8afc2"/>
+  <text class="node-title" x="110" y="1177">src/baseline.py</text>
+  <text class="node-body" x="110" y="1207">comparaison : LLM seul, sans documents</text>
+  <rect class="node" x="680" y="1140" width="440" height="90" fill="#fff" stroke="#a8afc2"/>
+  <text class="node-title" x="705" y="1177">evaluate.py</text>
+  <text class="node-body" x="705" y="1207">tableau comparatif et balayage de paramètres</text>
+  <rect class="node" x="1275" y="1140" width="440" height="90" fill="#fff" stroke="#a8afc2"/>
+  <text class="node-title" x="1300" y="1177">tests/test_pipeline.py</text>
+  <text class="node-body" x="1300" y="1207">tests locaux; API simulée</text>
+
+  <text class="small" x="76" y="1300">Configuration centrale : src/config.py  ·  Corpus fictif : data/  ·  TOP_K=3 signifie « trois passages maximum par question »</text>
+</svg>
